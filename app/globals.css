@@ -1,26 +1,75 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-rose-pink: #ffb7b2;
+  --color-cream-yellow: #fff4e6;
+  --color-baby-blue: #a6dcef;
+  --color-warm-peach: #ffdac1;
+  --color-soft-gray: #4a4a4a;
+  --color-burst-red: #ff6b6b;
+  
+  --font-indie-flower: var(--font-indie-flower);
+  --font-quicksand: var(--font-quicksand);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-rose-pink: var(--color-rose-pink);
+  --color-cream-yellow: var(--color-cream-yellow);
+  --color-baby-blue: var(--color-baby-blue);
+  --color-warm-peach: var(--color-warm-peach);
+  --color-soft-gray: var(--color-soft-gray);
+  
+  --font-display: var(--font-indie-flower);
+  --font-body: var(--font-quicksand);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-baby-blue);
+  color: var(--color-soft-gray);
+  font-family: var(--font-body), sans-serif;
+  overflow-x: hidden;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(2deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes pulse-glow {
+  0% { box-shadow: 0 0 10px rgba(255, 183, 178, 0.5); transform: scale(1); }
+  50% { box-shadow: 0 0 25px rgba(255, 183, 178, 0.8); transform: scale(1.05); }
+  100% { box-shadow: 0 0 10px rgba(255, 183, 178, 0.5); transform: scale(1); }
+}
+
+@keyframes burst-out {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s infinite;
+}
+
+.animate-burst {
+  animation: burst-out 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Desk Texture - Simple CSS pattern */
+.bg-desk-wood {
+  background-color: #5d4037;
+  background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 2px, transparent 2px, transparent 8px),
+                    linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.4));
+}
+
+/* Magic Book Modal */
+.bg-parchment {
+  background-color: #fcf5e5;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 10c0-5 5-10 10-10h80c5 0 10 5 10 10v80c0 5-5 10-10 10h-80c-5 0-10-5-10-10z' fill='%23d4c5a0' fill-opacity='0.1'/%3E%3C/svg%3E");
+  box-shadow: inset 0 0 30px rgba(139, 69, 19, 0.15);
 }
